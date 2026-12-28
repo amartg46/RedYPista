@@ -1,0 +1,7 @@
+/target/
+/bin/
+
+# cosas para dejar fuera que genera el eclipse y el maven
+.classpath
+.project
+.settings/
