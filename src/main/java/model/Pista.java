@@ -13,6 +13,7 @@ public class Pista {
 	private double precioFranja;
 	private EstadoPista estado;
 	private List<Bloqueo> bloqueos = new ArrayList<>();
+	private List<Observer> observadores = new ArrayList<>();
 
 	
 	public Pista(String nombre, Deporte deporte, Superficie superficie, double precioFranja) {
@@ -23,7 +24,7 @@ public class Pista {
 		this.estado = EstadoPista.ACTIVA;
 	}
 
-	/** pista para la base de datos para identificarla */
+	//para la base de datos 
 	public Pista(int id, String nombre, Deporte deporte, Superficie superficie, double precioFranja,
 			EstadoPista estado) {
 		this.id = id;
@@ -53,6 +54,17 @@ public class Pista {
 
 	public void darDeBaja() {
 		estado = EstadoPista.BAJA;
+	}
+
+	public void suscribir(Observer observador) {
+		observadores.add(observador);
+	}
+
+	// por cada reserva cancelada por baja o bloqueo
+	public void notificar(Reserva reserva) {
+		for (Observer o : observadores) {
+			o.actualizar("RESERVA_CANCELADA", reserva);
+		}
 	}
 
 	public int getId() {

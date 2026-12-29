@@ -17,7 +17,7 @@ public abstract class Usuario {
 		this(0, identificador, nombre, apellidos, correo, telefono, hashContrasena, EstadoCuenta.ACTIVA);
 	}
 
-	/** Creamos 2 constructores para crear y otro con id para la base de datos que la lea el DAO */
+	//creamos 2 constructores para crear y otro con id para la base de datos que la lea el DAO 
 	protected Usuario(int id, String identificador, String nombre, String apellidos, String correo, String telefono,
 			String hashContrasena, EstadoCuenta estado) {
 		this.id = id;

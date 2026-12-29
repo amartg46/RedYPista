@@ -1,5 +1,8 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class Material {
 	private int id;
@@ -9,6 +12,7 @@ public class Material {
 	private int stock;
 	private int umbralAviso;
 	private EstadoMaterial estado;
+	private List<Observer> observadores = new ArrayList<>();
 
 	
 	public Material(String nombre, Deporte deporte, double precioAlquiler, int stock, int umbralAviso) {
@@ -39,6 +43,19 @@ public class Material {
 	
 	public void darDeBaja() {
 		estado = EstadoMaterial.BAJA;
+	}
+
+	public void suscribir(Observer observador) {
+		observadores.add(observador);
+	}
+
+	// se llama despues de guardar los cambios del material
+	public void notificar() {
+		if (stockBajo()) {
+			for (Observer o : observadores) {
+				o.actualizar("STOCK_BAJO", this);
+			}
+		}
 	}
 
 	public int getId() {
