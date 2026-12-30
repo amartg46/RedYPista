@@ -1,4 +1,4 @@
-package model;
+package model.observer;
 
 public interface Observer {
 	void actualizar(String evento, Object datos);

@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.observer.Observer;
+
 
 public class Pista {
 	private int id;
