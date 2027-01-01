@@ -35,7 +35,7 @@ public class OcupacionDiaria {
 		return new CeldaOcupacion(pista, franja, EstadoFranja.LIBRE, "");
 	}
 
-	// franjas reservadas entre todas las franjas del dia
+	
 	public double getPorcentajeOcupacion() {
 		if (celdas.isEmpty()) {
 			return 0;

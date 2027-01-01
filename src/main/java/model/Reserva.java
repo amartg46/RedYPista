@@ -16,8 +16,7 @@ public class Reserva {
 	private LocalDateTime fechaCreacion;
 	private List<LineaAlquiler> lineas;
 
-	public Reserva(String codigo, Cliente cliente, Pista pista, LocalDate fecha, Franja franja) {
-		this.codigo = codigo;
+	public Reserva(Cliente cliente, Pista pista, LocalDate fecha, Franja franja) {
 		this.cliente = cliente;
 		this.pista = pista;
 		this.fecha = fecha;
@@ -41,7 +40,7 @@ public class Reserva {
 		this.lineas = lineas;
 	}
 
-	// el estado finalizada no se guarda en la base de datos, se calcula aqui
+	// el estado se calcula aqui
 	public EstadoReserva getEstadoActual(LocalDateTime ahora) {
 		if (estado == EstadoReserva.ACTIVA && ahora.isAfter(franja.finEn(fecha))) {
 			return EstadoReserva.FINALIZADA;
@@ -67,6 +66,10 @@ public class Reserva {
 		lineas.add(new LineaAlquiler(material, cantidad));
 	}
 
+	public void quitarLinea(Material material) {
+		lineas.removeIf(linea -> linea.getMaterial().getId() == material.getId());
+	}
+
 	public double calcularPrecioTotal() {
 		double total = pista.getPrecioFranja();
 		for (LineaAlquiler linea : lineas) {
@@ -85,6 +88,11 @@ public class Reserva {
 
 	public String getCodigo() {
 		return codigo;
+	}
+
+	// el codigo se pone al guardar la reserva
+	public void setCodigo(String codigo) {
+		this.codigo = codigo;
 	}
 
 	public Cliente getCliente() {
