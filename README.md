@@ -46,6 +46,7 @@ El proyecto sigue el patrón Modelo-Vista-Controlador (MVC).
 
 - **Observer:** `Material` avisa cuando queda poco stock y `Pista` cuando se cancela una reserva por baja o bloqueo.
 
+- **Singleton:** `ServicioAuditoria` crea una unica instancia y getInstancia() le da el acceso global a ella.
 ## Cómo abrir el proyecto
 
 Hace falta tener instalado un JDK 17 o superior.
@@ -62,6 +63,12 @@ Para compilarlo desde la terminal, con Maven instalado:
 
 ```
 mvn compile
+```
+
+Para ejecutar las pruebas:
+
+```
+mvn test
 ```
 
 Todavía no se puede ejecutar: falta la clase `Main`.
